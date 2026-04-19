@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Call Bomber Pro | BHHK ARPON 🔥</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0f0f 0%, #030606 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', 'Fira Code', 'Monaco', monospace;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0,255,65,0.08) 0%, transparent 70%);
+            animation: pulseGlow 4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,255,0,0.02) 0px, rgba(0,255,0,0.02) 1px, transparent 1px, transparent 4px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 580px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            animation: floatIn 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .terminal {
+            background: rgba(0, 5, 5, 0.88);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 255, 65, 0.4);
+            border-radius: 28px;
+            padding: 22px 18px 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,255,65,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+            animation: borderPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { border-color: rgba(0, 255, 65, 0.4); box-shadow: 0 0 5px rgba(0,255,65,0.2); }
+            50% { border-color: rgba(0, 255, 65, 0.9); box-shadow: 0 0 18px rgba(0,255,65,0.4); }
+        }
+
+        .header-box {
+            text-align: center;
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 14px;
+            border-radius: 20px;
+            margin-bottom: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-box h1 {
+            color: #00ff41;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px #00ff41, 0 0 3px #00ff41;
+            animation: glitchText 3s infinite;
+        }
+
+        @keyframes glitchText {
+            0%, 100% { transform: skew(0deg); opacity: 1; }
+            95% { transform: skew(0deg); }
+            96% { transform: skew(2deg); text-shadow: -2px 0 red, 2px 0 blue; }
+            97% { transform: skew(-2deg); }
+            98% { transform: skew(0deg); }
+        }
+
+        .owner-name {
+            color: #ffaa33;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            letter-spacing: 1px;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 4px 15px;
+            border-radius: 30px;
+            border: 1px solid #ffaa33;
+        }
+
+        .status {
+            color: #ff3333;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 6px;
+            letter-spacing: 1px;
+            animation: blinkRed 1.2s infinite;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            background: rgba(255,0,0,0.1);
+        }
+
+        @keyframes blinkRed {
+            0%, 100% { opacity: 1; text-shadow: 0 0 3px red; }
+            50% { opacity: 0.6; text-shadow: 0 0 10px #ff0000; }
+        }
+
+        .alert-banner {
+            background: linear-gradient(90deg, #0f1f0f, #051005);
+            border-left: 4px solid #00ff41;
+            padding: 8px 12px;
+            margin: 18px 0;
+            font-weight: bold;
+            color: #66ff66;
+            letter-spacing: 1px;
+            font-size: 0.75rem;
+            animation: slideAlert 0.6s ease-out;
+            border-radius: 0 12px 12px 0;
+        }
+
+        @keyframes slideAlert {
+            from { transform: translateX(-30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #1a4f1a;
+            padding: 10px 6px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .info-row:hover {
+            background: rgba(0, 255, 65, 0.05);
+            border-radius: 12px;
+            padding-left: 12px;
+        }
+
+        .info-label {
+            color: #88ff88;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            color: #bbffbb;
+            font-family: monospace;
+            word-break: break-word;
+            text-align: right;
+        }
+
+        .warning-box {
+            background: rgba(30, 15, 5, 0.8);
+            border: 1px solid #ff6600;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 22px 0;
+            position: relative;
+            animation: warningGlow 2s infinite;
+        }
+
+        @keyframes warningGlow {
+            0%, 100% { box-shadow: 0 0 0px rgba(255, 102, 0, 0.2); border-color: #ff6600; }
+            50% { box-shadow: 0 0 12px rgba(255, 102, 0, 0.5); border-color: #ffaa33; }
+        }
+
+        .warning-box::before {
+            content: '⚠️';
+            position: absolute;
+            top: -14px;
+            left: 15px;
+            background: #030606;
+            padding: 0 10px;
+            font-size: 18px;
+            animation: bounceWarning 1.5s infinite;
+        }
+
+        @keyframes bounceWarning {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .warning-text {
+            color: #ffaa66;
+            font-style: italic;
+            line-height: 1.5;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .countdown {
+            text-align: center;
+            background: rgba(0, 20, 0, 0.7);
+            padding: 14px;
+            border-radius: 50px;
+            margin: 20px 0;
+            border: 1px solid #00cc33;
+            backdrop-filter: blur(4px);
+        }
+
+        .countdown-text {
+            color: #0f0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #000000aa;
+            padding: 6px 20px;
+            border-radius: 50px;
+        }
+
+        .digital-clock {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            border: 1px solid #0f0;
+            display: inline-block;
+            margin-top: 10px;
+            color: #0f0;
+        }
+
+        .feature-list {
+            background: rgba(0, 15, 0, 0.6);
+            border-radius: 16px;
+            padding: 14px;
+            margin: 18px 0;
+            border: 1px solid #2a5f2a;
+        }
+
+        .feature-list h4 {
+            color: #0f0;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .feature-item {
+            color: #aaffaa;
+            font-size: 0.8rem;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px dotted #2a5f2a;
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, #021a0a, #010a05);
+            border-radius: 20px;
+            padding: 18px;
+            margin: 18px 0;
+            text-align: center;
+            border: 1px solid #00ff41;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: #00aa33;
+            color: #000;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: monospace;
+        }
+
+        .download-btn:hover {
+            background: #00ff55;
+            box-shadow: 0 0 20px #00ff41;
+            transform: scale(1.03);
+        }
+
+        .telegram-channel {
+            background: #0088cc22;
+            border-radius: 40px;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #0088cc;
+        }
+
+        .telegram-link {
+            color: #00ccff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .hacker-zone {
+            background: linear-gradient(135deg, #031007, #010303);
+            border-top: 1px solid #00ff41;
+            border-bottom: 1px solid #00ff41;
+            padding: 14px 10px;
+            margin-top: 18px;
+            text-align: center;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hacker-zone::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0,255,0,0.05), transparent);
+            animation: shine 5s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .hacker-zone p {
+            color: #55ff88;
+            margin: 6px 0;
+            font-size: 0.85rem;
+        }
+
+        .channel-link {
+            color: #00ffaa;
+            text-decoration: none;
+            border-bottom: 1px dashed #0f0;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        .channel-link:hover {
+            text-shadow: 0 0 6px #0f0;
+        }
+
+        .hack-btn {
+            background: rgba(0, 20, 0, 0.7);
+            border: 1px solid #00ff41;
+            color: #0f0;
+            padding: 8px 18px;
+            margin-top: 18px;
+            cursor: pointer;
+            border-radius: 40px;
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            width: 100%;
+            max-width: 200px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hack-btn:hover {
+            background: #00ff4122;
+            box-shadow: 0 0 12px #00ff41;
+            transform: scale(1.02);
+        }
+
+        .particle {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @media (max-width: 500px) {
+            .terminal { padding: 18px 14px; }
+            .info-row { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .info-value { text-align: left; }
+            .header-box h1 { font-size: 1.2rem; }
+            .countdown-text { font-size: 1rem; }
+            .download-btn { padding: 10px 20px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="particle" id="particleCanvas"></div>
+<div class="container">
+    <div class="terminal">
+        <div class="header-box">
+            <h1>🔥 CALL BOMBER PRO 🔥</h1>
+            <div class="owner-name">👑 𝗕𝗛𝗛𝗞 𝗔𝗥𝗣𝗢𝗡 👑</div>
+            <div class="status">❌ NOT RELEASED YET</div>
+        </div>
+
+        <div class="alert-banner">
+            [!] ALERT ──────────── ALERT ──────────── [!]
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">🚀 Tool Name :</span>
+            <span class="info-value">Call Bomber Pro</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">👨‍💻 Developer :</span>
+            <span class="info-value">𝗕𝗛𝗛𝗞 𝗔𝗥𝗣𝗢𝗡</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">🧨 Release Date :</span>
+            <span class="info-value">2 Days Later</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">💣 Status :</span>
+            <span class="info-value">Under Development</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">👑 Mode :</span>
+            <span class="info-value">100% FREE</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">💀 For :</span>
+            <span class="info-value">Educational & Testing</span>
+        </div>
+
+        <!-- Features Section -->
+        <div class="feature-list">
+            <h4>⚡ KEY FEATURES ⚡</h4>
+            <div class="feature-item">📞 Unlimited Call Bombing</div>
+            <div class="feature-item">🚫 No Root Required</div>
+            <div class="feature-item">🔒 100% Safe & Encrypted</div>
+            <div class="feature-item">⚡ Super Fast & Lightweight</div>
+            <div class="feature-item">🌐 Works on 2G/3G/4G/WiFi</div>
+            <div class="feature-item">🛡️ Anti-Trace System</div>
+            <div class="feature-item">📱 Android 5.0+ Support</div>
+        </div>
+
+        <div class="warning-box">
+            <div class="warning-text">
+                “যদি কল বোম্বার ব্যবহার করো, তাহলে সতর্ক থাকো।<br>
+                এটা শুধু মজার জন্য, দুষ্কর্মের জন্য না।<br>
+                যারা ভুল কাজে ব্যবহার করবে, তারা নিজেরাই দায়ী।”
+            </div>
+        </div>
+
+        <div class="countdown">
+            <span class="countdown-text">⏳ রিলিজ হতে বাকি</span>
+            <div class="digital-clock" id="liveTimer">⏰ 48:00:00</div>
+        </div>
+
+        <!-- Download Section -->
+        <div class="download-section">
+            <p style="color:#0f0; margin-bottom: 8px;">📥 ডাউনলোড লিংক পাওয়া যাবে টেলিগ্রাম চ্যানেলে</p>
+            <div class="telegram-channel">
+                <a href="https://t.me/sstpup007" target="_blank" class="telegram-link">
+                    🔗 JOIN OUR TELEGRAM CHANNEL 🔗
+                </a>
+            </div>
+            <p style="color:#88ff88; font-size: 0.7rem; margin-top: 8px;">
+                ⬇️ চ্যানেলে জয়েন করে রিলিজের পর ডাউনলোড করুন ⬇️
+            </p>
+            <a href="https://t.me/sstpup007" target="_blank" class="download-btn">
+                📲 DOWNLOAD NOW (Soon)
+            </a>
+        </div>
+
+        <div class="hacker-zone">
+            <p>──────────── 💀 HACKER ZONE 💀 ────────────</p>
+            <p>👤 Prepared by : <strong style="color:#0f0;">𝗕𝗛𝗛𝗞 𝗔𝗥𝗣𝗢𝗡</strong></p>
+            <p>👥 Team : <strong style="color:#ffaa33;">𝗕𝗛𝗛𝗞 𝗧𝗘𝗔𝗠</strong></p>
+            <p>📡 Channel : <a href="https://t.me/sstpup007" target="_blank" class="channel-link">@sstpup007</a></p>
+            <p>🧠 Status : <span style="color:#ffaa33;">Ready to Boom 🔥</span></p>
+            <p>💬 Support : <a href="https://t.me/sstpup007" target="_blank" class="channel-link">Contact Here</a></p>
+            <p>─────────────────────────────────────────</p>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="hack-btn" id="hackBtn">[ $ ] EXECUTE ALERT [ $ ]</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const btn = document.getElementById('hackBtn');
+    if(btn) {
+        btn.addEventListener('click', () => {
+            const originalText = btn.innerText;
+            btn.innerText = '⚠️ JOIN CHANNEL FIRST ⚠️';
+            setTimeout(() => {
+                btn.innerText = originalText;
+            }, 2000);
+        });
+    }
+
+    function startCountdown() {
+        const targetTime = new Date().getTime() + (48 * 60 * 60 * 1000);
+        const timerElement = document.getElementById('liveTimer');
+        
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetTime - now;
+            
+            if (distance < 0) {
+                timerElement.innerHTML = "🚀 RELEASED SOON! 🚀";
+                return;
+            }
+            
+            const hours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            timerElement.innerHTML = `⏰ ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    }
+    
+    startCountdown();
+
+    function createParticles() {
+        const container = document.getElementById('particleCanvas');
+        if(!container) return;
+        const particleCount = 30;
+        for(let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.style.position = 'absolute';
+            particle.style.width = '2px';
+            particle.style.height = '2px';
+            particle.style.background = `rgba(0, 255, 65, ${Math.random() * 0.5})`;
+            particle.style.borderRadius = '50%';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.pointerEvents = 'none';
+            particle.style.opacity = Math.random() * 0.6;
+            particle.style.animation = `floatParticle ${5 + Math.random() * 8}s linear infinite`;
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(particle);
+        }
+    }
+    
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+        @keyframes floatParticle {
+            0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+        }
+    `;
+    document.head.appendChild(styleSheet);
+    createParticles();
+
+    console.log("%c🔥 CALL BOMBER PRO | BHHK ARPON 🔥", "color: #0f0; font-size: 16px; font-weight: bold;");
+    console.log("%c📡 Join Telegram: @sstpup007", "color: #00ccff;");
+    console.log("%c⚠️ Educational purpose only.", "color: #ffaa44;");
+</script>
+</body>
+</html>
